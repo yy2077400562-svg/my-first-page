@@ -1,43 +1,323 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MyFirst Page</title>
-  <style>
-    html,
-    body {
-      height: 100%;
-      margin: 0;
+  <meta name="description" content="个人作品集落地页占位描述，请替换为你的个人简介。">
+  <meta name="theme-color" content="#0A0A0A">
+  <title>你的名字 | 数字产品设计与前端开发</title>
+
+  <!-- Tailwind CSS CDN：正式上线前可按需改为构建版本 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0A0A0A', panel: '#111111', line: '#292929',
+            electric: '#2EA7FF', muted: '#A3A3A3'
+          },
+          fontFamily: {
+            sans: ['Helvetica Neue', 'Arial', 'PingFang SC', 'Microsoft YaHei', 'sans-serif']
+          },
+          maxWidth: { frame: '1440px' }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide 图标库：用于按钮和导航中的一致线性图标 -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style type="text/tailwindcss">
+    @layer base {
+      html { color-scheme: dark; }
+      body { @apply bg-ink text-white antialiased selection:bg-electric selection:text-ink; letter-spacing: 0; }
+      a, button, input, textarea { @apply outline-none; }
+      :focus-visible { @apply ring-2 ring-electric ring-offset-2 ring-offset-ink; }
+      ::placeholder { color: #7c7c7c; opacity: 1; }
+      ::-webkit-scrollbar { width: 10px; }
+      ::-webkit-scrollbar-track { background: #0A0A0A; }
+      ::-webkit-scrollbar-thumb { background: #343434; border: 2px solid #0A0A0A; border-radius: 999px; }
+      ::-webkit-scrollbar-thumb:hover { background: #2EA7FF; }
     }
 
-    body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background-color: #0b1f3a;
-      color: #ffffff;
-      font-family: Arial, "Microsoft YaHei", sans-serif;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 3rem;
-      font-weight: 600;
-      text-align: center;
-    }
-
-    p {
-      margin: 0.75rem 0 0;
-      color: #c7ced8;
-      font-size: 1rem;
-      text-align: center;
+    @layer utilities {
+      .section-space { @apply py-20 md:py-28 lg:py-32; }
+      .section-title { @apply text-4xl font-semibold leading-[1.05] md:text-6xl; }
+      .body-copy { @apply max-w-[68ch] text-base leading-8 text-neutral-400 md:text-lg; }
+      .project-visual { background: linear-gradient(135deg, #161616 0%, #202020 60%, #123a55 100%); }
     }
   </style>
 </head>
-<body>
-  <h1>Hello，Vibecoding!</h1>
-  <p>这是我的第一个网页</p>
+
+<body class="min-h-screen overflow-x-hidden">
+  <!-- ==================== 顶部导航 Header ==================== -->
+  <header class="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-5">
+    <nav class="mx-auto flex h-16 max-w-frame items-center justify-between rounded-full border border-white/10 bg-ink/90 px-4 shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur-md md:h-[72px] md:px-6" aria-label="主导航">
+      <a href="#home" class="flex min-w-0 items-center gap-3" aria-label="返回首页">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-electric text-sm font-bold text-ink">YN</span>
+        <span class="truncate text-sm font-semibold md:text-base">你的名字 / PORTFOLIO</span>
+      </a>
+
+      <div class="hidden items-center gap-1 md:flex">
+        <a href="#about" class="rounded-full px-5 py-3 text-sm text-neutral-300 transition-colors hover:bg-white/10 hover:text-white">关于我</a>
+        <a href="#projects" class="rounded-full px-5 py-3 text-sm text-neutral-300 transition-colors hover:bg-white/10 hover:text-white">项目</a>
+        <a href="#skills" class="rounded-full px-5 py-3 text-sm text-neutral-300 transition-colors hover:bg-white/10 hover:text-white">技能</a>
+        <a href="#contact" class="inline-flex items-center gap-2 rounded-full bg-electric px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white">
+          联系我 <i data-lucide="arrow-up-right" class="h-4 w-4" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <button id="menu-button" type="button" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white md:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="打开导航菜单">
+        <i data-lucide="menu" class="h-5 w-5" aria-hidden="true"></i>
+      </button>
+    </nav>
+
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="mx-auto mt-2 hidden max-w-frame rounded-[8px] border border-white/10 bg-panel p-2 shadow-2xl md:hidden">
+      <a href="#about" class="block rounded-[6px] px-4 py-3 text-sm text-neutral-300 hover:bg-white/10 hover:text-white">关于我</a>
+      <a href="#projects" class="block rounded-[6px] px-4 py-3 text-sm text-neutral-300 hover:bg-white/10 hover:text-white">项目展示</a>
+      <a href="#skills" class="block rounded-[6px] px-4 py-3 text-sm text-neutral-300 hover:bg-white/10 hover:text-white">技能标签</a>
+      <a href="#contact" class="mt-1 block rounded-[6px] bg-electric px-4 py-3 text-sm font-semibold text-ink">联系我</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== Hero 首屏 ==================== -->
+    <section id="home" class="relative min-h-[720px] px-3 pb-3 pt-[92px] md:min-h-[820px] md:px-5 md:pb-5 md:pt-[112px]">
+      <div class="relative mx-auto flex min-h-[calc(100vh-112px)] max-w-frame flex-col overflow-hidden rounded-[8px] border border-electric/80 bg-[#0D0D0D] px-5 pb-6 pt-8 md:px-10 md:pb-10 md:pt-12 lg:px-14">
+        <div class="absolute right-0 top-0 h-px w-1/3 bg-electric"></div>
+        <div class="absolute bottom-0 left-0 h-px w-1/2 bg-electric"></div>
+
+        <div class="flex items-start justify-between gap-5 text-xs font-medium text-neutral-400 md:text-sm">
+          <p>数字产品设计 / 前端开发</p>
+          <p class="flex items-center gap-2 text-right"><span class="h-2 w-2 rounded-full bg-[#4ADE80]"></span>可接受新项目</p>
+        </div>
+
+        <div class="my-auto py-16 md:py-20">
+          <h1 class="max-w-[1050px] text-5xl font-semibold leading-[0.96] md:text-7xl lg:text-[88px]">
+            我把复杂想法，做成 <span class="text-electric">清晰可用</span> 的数字体验。
+          </h1>
+          <div class="mt-9 flex max-w-3xl flex-col gap-7 md:mt-12 md:flex-row md:items-end md:justify-between">
+            <p class="max-w-[560px] text-base leading-8 text-neutral-400 md:text-lg">这里是一段个人简介占位文本。用两到三句话说明你的专业方向、工作方法，以及你能为团队或客户创造的价值。</p>
+            <a href="#projects" class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-electric">
+              浏览精选项目 <i data-lucide="arrow-down" class="h-4 w-4" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid gap-3 border-t border-white/10 pt-5 text-xs text-neutral-500 sm:grid-cols-3 md:text-sm">
+          <p>BASE / 上海，中国</p>
+          <p class="sm:text-center">FOCUS / WEB · PRODUCT · BRAND</p>
+          <p class="sm:text-right">SCROLL TO EXPLORE</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 关于我 About ==================== -->
+    <section id="about" class="section-space px-5 md:px-10">
+      <div class="mx-auto grid max-w-frame gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
+        <div>
+          <h2 class="section-title">关于我</h2>
+          <div class="mt-6 h-1 w-14 bg-electric"></div>
+        </div>
+        <div>
+          <p class="text-2xl font-medium leading-snug text-white md:text-4xl md:leading-tight">我关注视觉、交互与工程之间的连接，让每一个决定都服务于真实的用户目标。</p>
+          <p class="body-copy mt-8">这里是更完整的个人介绍占位文本。你可以补充从业年限、擅长领域、合作方式和职业经历。内容建议保持具体，让招聘方或潜在客户能快速判断你是否适合他们的项目。</p>
+          <div class="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[8px] border border-line bg-line sm:grid-cols-4">
+            <div class="bg-ink p-5"><p class="text-2xl font-semibold">05+</p><p class="mt-2 text-sm text-neutral-500">年经验</p></div>
+            <div class="bg-ink p-5"><p class="text-2xl font-semibold">24</p><p class="mt-2 text-sm text-neutral-500">完成项目</p></div>
+            <div class="bg-ink p-5"><p class="text-2xl font-semibold">08</p><p class="mt-2 text-sm text-neutral-500">合作品牌</p></div>
+            <div class="bg-ink p-5"><p class="text-2xl font-semibold">100%</p><p class="mt-2 text-sm text-neutral-500">保持好奇</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 项目展示 Projects ==================== -->
+    <section id="projects" class="section-space border-y border-line bg-[#0D0D0D] px-5 md:px-10">
+      <div class="mx-auto max-w-frame">
+        <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <h2 class="section-title">精选项目</h2>
+          <p class="max-w-md text-sm leading-7 text-neutral-500 md:text-right">以下均为占位项目。替换为真实封面、项目职责、成果和详情链接。</p>
+        </div>
+
+        <div class="mt-12 space-y-5 md:mt-16">
+          <!-- 项目卡片 01 -->
+          <article class="group grid overflow-hidden rounded-[8px] border border-line bg-ink lg:grid-cols-[1.35fr_0.65fr]">
+            <div class="project-visual relative min-h-[320px] overflow-hidden p-5 sm:min-h-[430px] md:p-8">
+              <div class="absolute inset-8 flex items-center justify-center rounded-[6px] border border-white/10 bg-[#0A0A0A] shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
+                <div class="w-4/5">
+                  <div class="mb-5 flex items-center justify-between"><span class="h-2 w-20 bg-electric"></span><span class="h-2 w-8 bg-neutral-700"></span></div>
+                  <div class="grid grid-cols-3 gap-3"><span class="col-span-2 h-28 rounded-[4px] bg-white/10"></span><span class="h-28 rounded-[4px] bg-electric/80"></span></div>
+                  <div class="mt-3 h-12 rounded-[4px] bg-white/5"></div>
+                </div>
+              </div>
+              <span class="absolute left-5 top-5 rounded-full bg-electric px-3 py-1.5 text-xs font-semibold text-ink md:left-8 md:top-8">产品设计</span>
+            </div>
+            <div class="flex flex-col justify-between p-6 md:p-9">
+              <div>
+                <p class="text-sm text-electric">2026 / WEB APPLICATION</p>
+                <h3 class="mt-4 text-3xl font-semibold md:text-4xl">项目名称一</h3>
+                <p class="mt-5 leading-7 text-neutral-400">一句话说明项目背景、你的核心职责和最终解决的问题。</p>
+              </div>
+              <a href="#" class="mt-12 inline-flex w-fit items-center gap-2 text-sm font-semibold text-white underline decoration-neutral-600 underline-offset-8 hover:decoration-electric">查看项目详情 <i data-lucide="arrow-up-right" class="h-4 w-4" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <div class="grid gap-5 md:grid-cols-2">
+            <!-- 项目卡片 02 -->
+            <article class="overflow-hidden rounded-[8px] border border-line bg-ink">
+              <div class="relative min-h-[310px] bg-[#EDEDED] p-6 text-ink">
+                <span class="rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-white">品牌网站</span>
+                <div class="absolute inset-x-6 bottom-6 top-20 grid grid-cols-[0.8fr_1.2fr] gap-3">
+                  <div class="rounded-[4px] bg-[#2EA7FF]"></div>
+                  <div class="flex items-end rounded-[4px] bg-[#D4D4D4] p-5"><p class="text-4xl font-semibold leading-none">PLACE<br>HOLDER</p></div>
+                </div>
+              </div>
+              <div class="p-6 md:p-8">
+                <p class="text-sm text-electric">2025 / BRAND EXPERIENCE</p>
+                <div class="mt-3 flex items-end justify-between gap-4">
+                  <h3 class="text-2xl font-semibold md:text-3xl">项目名称二</h3>
+                  <a href="#" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line hover:border-electric hover:text-electric" aria-label="查看项目名称二"><i data-lucide="arrow-up-right" class="h-4 w-4" aria-hidden="true"></i></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 项目卡片 03 -->
+            <article class="overflow-hidden rounded-[8px] border border-line bg-ink">
+              <div class="relative min-h-[310px] bg-[#151515] p-6">
+                <span class="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink">移动体验</span>
+                <div class="absolute bottom-0 left-1/2 h-[245px] w-[150px] -translate-x-1/2 rounded-t-[26px] border-x-[6px] border-t-[6px] border-neutral-700 bg-electric p-4 shadow-[0_0_80px_rgba(46,167,255,0.25)]">
+                  <div class="h-2 w-12 rounded-full bg-ink/70"></div><div class="mt-7 h-14 rounded-[4px] bg-white/30"></div>
+                  <div class="mt-3 grid grid-cols-2 gap-2"><span class="h-16 rounded-[4px] bg-ink/30"></span><span class="h-16 rounded-[4px] bg-white/25"></span></div>
+                </div>
+              </div>
+              <div class="p-6 md:p-8">
+                <p class="text-sm text-electric">2024 / MOBILE PRODUCT</p>
+                <div class="mt-3 flex items-end justify-between gap-4">
+                  <h3 class="text-2xl font-semibold md:text-3xl">项目名称三</h3>
+                  <a href="#" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line hover:border-electric hover:text-electric" aria-label="查看项目名称三"><i data-lucide="arrow-up-right" class="h-4 w-4" aria-hidden="true"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 技能标签 Skills ==================== -->
+    <section id="skills" class="section-space px-5 md:px-10">
+      <div class="mx-auto grid max-w-frame gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+        <div>
+          <h2 class="section-title">技能与方法</h2>
+          <p class="body-copy mt-7">请替换为你真实掌握的工具、技术和工作方法，并按熟练度或业务阶段重新组织。</p>
+        </div>
+        <div class="space-y-10">
+          <div>
+            <p class="mb-4 text-sm text-neutral-500">设计</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full border border-electric bg-electric/10 px-4 py-2 text-sm text-white">Product Design</span><span class="rounded-full border border-line px-4 py-2 text-sm text-neutral-300">UI / UX</span><span class="rounded-full border border-line px-4 py-2 text-sm text-neutral-300">Design System</span><span class="rounded-full border border-line px-4 py-2 text-sm text-neutral-300">Prototyping</span><span class="rounded-full border border-line px-4 py-2 text-sm text-neutral-300">Figma</span>
+            </div>
+          </div>
+          <div>
+            <p class="mb-4 text-sm text-neutral-500">开发</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full border border-electric bg-electric/10 px-4 py-2 text-sm text-white">HTML / CSS</span><span class="rounded-full border border-line px-4 py-2 text-sm text-neutral-300">JavaScript</span><span class="rounded-full border border-line px-4 py-2 text-sm text-neutral-300">Tailwind CSS</span><span class="rounded-full border border-line px-4 py-2 text-sm text-neutral-300">React</span><span class="rounded-full border border-line px-4 py-2 text-sm text-neutral-300">Accessibility</span>
+            </div>
+          </div>
+          <div>
+            <p class="mb-4 text-sm text-neutral-500">协作</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full border border-line px-4 py-2 text-sm text-neutral-300">用户研究</span><span class="rounded-full border border-line px-4 py-2 text-sm text-neutral-300">需求梳理</span><span class="rounded-full border border-line px-4 py-2 text-sm text-neutral-300">敏捷协作</span><span class="rounded-full border border-line px-4 py-2 text-sm text-neutral-300">设计评审</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 联系表单 Contact ==================== -->
+    <section id="contact" class="px-3 pb-3 md:px-5 md:pb-5">
+      <div class="mx-auto grid max-w-frame gap-12 rounded-[8px] bg-electric px-5 py-16 text-ink md:px-10 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:px-14">
+        <div>
+          <h2 class="max-w-xl text-4xl font-semibold leading-[1.05] md:text-6xl">有一个值得一起完成的想法？</h2>
+          <p class="mt-7 max-w-lg text-base leading-8 text-ink/70">填写表单或直接发送邮件。这里的表单仅作前端演示，接入表单服务或后端接口后才能真正发送。</p>
+          <a href="mailto:hello@example.com" class="mt-10 inline-flex items-center gap-2 font-semibold underline decoration-ink/30 underline-offset-8 hover:decoration-ink">hello@example.com <i data-lucide="mail" class="h-4 w-4" aria-hidden="true"></i></a>
+        </div>
+
+        <form id="contact-form" class="space-y-5" novalidate>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="name" class="mb-2 block text-sm font-medium">你的称呼</label>
+              <input id="name" name="name" type="text" required autocomplete="name" placeholder="例如：王先生" class="w-full rounded-[6px] border border-ink/20 bg-white px-4 py-3.5 text-ink placeholder:text-ink/40 focus:border-ink focus:ring-2 focus:ring-ink/20">
+            </div>
+            <div>
+              <label for="email" class="mb-2 block text-sm font-medium">电子邮箱</label>
+              <input id="email" name="email" type="email" required autocomplete="email" placeholder="name@company.com" class="w-full rounded-[6px] border border-ink/20 bg-white px-4 py-3.5 text-ink placeholder:text-ink/40 focus:border-ink focus:ring-2 focus:ring-ink/20">
+            </div>
+          </div>
+          <div>
+            <label for="message" class="mb-2 block text-sm font-medium">项目简介</label>
+            <textarea id="message" name="message" rows="5" required placeholder="简单介绍项目目标、时间安排与合作需求" class="w-full resize-y rounded-[6px] border border-ink/20 bg-white px-4 py-3.5 text-ink placeholder:text-ink/40 focus:border-ink focus:ring-2 focus:ring-ink/20"></textarea>
+          </div>
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p id="form-status" class="min-h-6 text-sm text-ink/70" aria-live="polite"></p>
+            <button type="submit" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-ink">发送项目信息 <i data-lucide="send" class="h-4 w-4" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 页脚 Footer ==================== -->
+  <footer class="px-5 py-10 md:px-10 md:py-14">
+    <div class="mx-auto flex max-w-frame flex-col gap-8 border-t border-line pt-8 md:flex-row md:items-end md:justify-between">
+      <div><a href="#home" class="text-xl font-semibold">你的名字<span class="text-electric">.</span></a><p class="mt-3 text-sm text-neutral-500">设计与开发有意义的数字体验。</p></div>
+      <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-neutral-400"><a href="#" class="hover:text-electric">LinkedIn</a><a href="#" class="hover:text-electric">GitHub</a><a href="#" class="hover:text-electric">Behance</a><a href="mailto:hello@example.com" class="hover:text-electric">Email</a></div>
+      <p class="text-xs text-neutral-600">© 2026 你的名字. 保留所有权利。</p>
+    </div>
+  </footer>
+
+  <script>
+    // 初始化线性图标
+    lucide.createIcons();
+
+    // 移动端菜单：点击按钮或菜单链接后切换状态
+    const menuButton = document.getElementById('menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? '打开导航菜单' : '关闭导航菜单');
+      mobileMenu.classList.toggle('hidden');
+      menuButton.innerHTML = `<i data-lucide="${isOpen ? 'menu' : 'x'}" class="h-5 w-5" aria-hidden="true"></i>`;
+      lucide.createIcons();
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', '打开导航菜单');
+        menuButton.innerHTML = '<i data-lucide="menu" class="h-5 w-5" aria-hidden="true"></i>';
+        lucide.createIcons();
+      });
+    });
+
+    // 表单演示：只做本地校验，不会发送数据
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!contactForm.checkValidity()) {
+        formStatus.textContent = '请完整填写称呼、有效邮箱和项目简介。';
+        contactForm.reportValidity();
+        return;
+      }
+      formStatus.textContent = '表单校验通过。请接入发送服务后启用正式提交。';
+    });
+  </script>
 </body>
 </html>
